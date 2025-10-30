@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Waze Écolo IA - Logistique Intelligente</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i>
+                <h1>Waze Écolo IA</h1>
+                <span class="beta">BETA</span>
+            </div>
+            <div class="header-stats">
+                <div class="stat">
+                    <i class="fas fa-tree"></i>
+                    <span id="co2-saved">1,247 kg CO₂</span>
+                    <small>Économisés</small>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-road"></i>
+                    <span id="distance-optimized">8,456 km</span>
+                    <small>Optimisés</small>
+                </div>
+                <div class="stat">
+                    <i class="fas fa-bolt"></i>
+                    <span id="ai-recommendations">156</span>
+                    <small>Recommandations IA</small>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="nav">
+                <a href="#" class="nav-item active" data-tab="dashboard">
+                    <i class="fas fa-home"></i>
+                    Tableau de bord
+                </a>
+                <a href="#" class="nav-item" data-tab="new-delivery">
+                    <i class="fas fa-shipping-fast"></i>
+                    Nouvelle livraison
+                </a>
+                <a href="#" class="nav-item" data-tab="analysis">
+                    <i class="fas fa-chart-bar"></i>
+                    Analyse IA
+                </a>
+                <a href="#" class="nav-item" data-tab="fleet">
+                    <i class="fas fa-truck"></i>
+                    Ma flotte
+                </a>
+                <a href="#" class="nav-item" data-tab="history">
+                    <i class="fas fa-history"></i>
+                    Historique
+                </a>
+                <a href="#" class="nav-item" data-tab="realtime">
+                    <i class="fas fa-map-marker-alt"></i>
+                    Suivi temps réel
+                </a>
+            </nav>
+
+            <!-- Véhicules disponibles -->
+            <div class="fleet-status">
+                <h3>🛞 Véhicules disponibles</h3>
+                <div id="vehicles-list" class="vehicles-list">
+                    <!-- Rempli dynamiquement par JavaScript -->
+                </div>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content">
+            <!-- Dashboard Tab -->
+            <div id="dashboard" class="tab-content active">
+                <div class="dashboard-header">
+                    <h2>Tableau de bord IA</h2>
+                    <p>Optimisation logistique en temps réel</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card primary">
+                        <div class="stat-icon">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Intelligence Artificielle</h3>
+                            <span class="stat-value" id="ai-accuracy">98.2%</span>
+                            <span class="stat-label">Précision des prédictions</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card success">
+                        <div class="stat-icon">
+                            <i class="fas fa-leaf"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Impact Écologique</h3>
+                            <span class="stat-value" id="co2-reduction">-67%</span>
+                            <span class="stat-label">Réduction CO₂ moyenne</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card warning">
+                        <div class="stat-icon">
+                            <i class="fas fa-euro-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Économies</h3>
+                            <span class="stat-value" id="cost-savings">-42%</span>
+                            <span class="stat-label">Réduction des coûts</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card info">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Efficacité</h3>
+                            <span class="stat-value" id="time-savings">-35%</span>
+                            <span class="stat-label">Gain de temps moyen</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3>Actions rapides</h3>
+                    <div class="actions-grid">
+                        <button class="action-btn primary" data-tab="new-delivery">
+                            <i class="fas fa-plus"></i>
+                            Nouvelle livraison
+                        </button>
+                        <button class="action-btn success" data-tab="analysis">
+                            <i class="fas fa-chart-line"></i>
+                            Analyse IA
+                        </button>
+                        <button class="action-btn info" data-tab="realtime">
+                            <i class="fas fa-map"></i>
+                            Carte temps réel
+                        </button>
+                        <button class="action-btn warning" data-tab="fleet">
+                            <i class="fas fa-cog"></i>
+                            Gérer flotte
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h3>Activité récente</h3>
+                    <div id="recent-deliveries" class="activity-list">
+                        <div class="placeholder">
+                            <i class="fas fa-history"></i>
+                            <p>Aucune livraison récente</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Delivery Tab -->
+            <div id="new-delivery" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-shipping-fast"></i> Nouvelle livraison IA</h2>
+                    <p>Planifiez une livraison optimisée par intelligence artificielle</p>
+                </div>
+
+                <div class="delivery-form">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="departure"><i class="fas fa-map-marker-alt"></i> Lieu de départ</label>
+                            <input type="text" id="departure" placeholder="Paris, France" value="Paris, France">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="destination"><i class="fas fa-flag-checkered"></i> Destination</label>
+                            <input type="text" id="destination" placeholder="Lyon, France" value="Lyon, France">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="volume"><i class="fas fa-box"></i> Volume (m³)</label>
+                            <input type="number" id="volume" placeholder="10" value="10" min="1" max="50">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="driver"><i class="fas fa-user"></i> Chauffeur</label>
+                            <input type="text" id="driver" placeholder="Chauffeur IA" value="Chauffeur IA">
+                        </div>
+                    </div>
+
+                    <div class="priority-selection">
+                        <h4>Priorité de livraison</h4>
+                        <div class="priority-options">
+                            <label class="priority-option">
+                                <input type="radio" name="priority" value="eco" checked>
+                                <div class="priority-card eco">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>Écologique</span>
+                                    <small>Minimiser CO₂</small>
+                                </div>
+                            </label>
+                            <label class="priority-option">
+                                <input type="radio" name="priority" value="fast">
+                                <div class="priority-card fast">
+                                    <i class="fas fa-bolt"></i>
+                                    <span>Rapide</span>
+                                    <small>Minimiser temps</small>
+                                </div>
+                            </label>
+                            <label class="priority-option">
+                                <input type="radio" name="priority" value="economic">
+                                <div class="priority-card economic">
+                                    <i class="fas fa-euro-sign"></i>
+                                    <span>Économique</span>
+                                    <small>Minimiser coût</small>
+                                </div>
+                            </label>
+                            <label class="priority-option">
+                                <input type="radio" name="priority" value="balanced">
+                                <div class="priority-card balanced">
+                                    <i class="fas fa-balance-scale"></i>
+                                    <span>Équilibré</span>
+                                    <small>Optimisation IA</small>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button class="btn btn-primary btn-lg" id="start-delivery-btn">
+                            <i class="fas fa-rocket"></i>
+                            Démarrer la livraison IA
+                        </button>
+                        <button class="btn btn-outline" id="analyze-route-btn">
+                            <i class="fas fa-chart-bar"></i>
+                            Analyser d'abord
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analysis Tab -->
+            <div id="analysis" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-chart-bar"></i> Analyse IA avancée</h2>
+                    <p>Comparaison détaillée des options de transport</p>
+                </div>
+
+                <div class="analysis-container">
+                    <div class="analysis-form">
+                        <div class="form-grid compact">
+                            <div class="form-group">
+                                <label for="analysis-departure">Départ</label>
+                                <input type="text" id="analysis-departure" placeholder="Paris, France" value="Paris, France">
+                            </div>
+                            <div class="form-group">
+                                <label for="analysis-destination">Destination</label>
+                                <input type="text" id="analysis-destination" placeholder="Lyon, France" value="Lyon, France">
+                            </div>
+                            <div class="form-group">
+                                <label for="analysis-volume">Volume (m³)</label>
+                                <input type="number" id="analysis-volume" value="10" min="1" max="50">
+                            </div>
+                            <div class="form-group">
+                                <button class="btn btn-primary" id="run-analysis-btn">
+                                    <i class="fas fa-play"></i>
+                                    Lancer l'analyse
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="analysis-results" class="analysis-results">
+                        <div class="placeholder">
+                            <i class="fas fa-robot"></i>
+                            <h3>Analyse IA en attente</h3>
+                            <p>Configurez les paramètres et lancez l'analyse pour voir les recommandations intelligentes</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real-time Tracking Tab -->
+            <div id="realtime" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-map-marker-alt"></i> Suivi en temps réel</h2>
+                    <p>Surveillance live des livraisons en cours</p>
+                </div>
+
+                <div class="realtime-container">
+                    <div class="map-placeholder" id="map-container">
+                        <div class="map-overlay">
+                            <i class="fas fa-satellite"></i>
+                            <h3>Carte interactive</h3>
+                            <p>Visualisation temps réel des livraisons</p>
+                            <button class="btn btn-primary" id="init-map-btn">
+                                <i class="fas fa-play"></i>
+                                Charger la carte
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="tracking-sidebar">
+                        <div class="tracking-info">
+                            <h4>Livraison en cours</h4>
+                            <div id="active-delivery" class="delivery-status">
+                                <div class="placeholder">
+                                    <i class="fas fa-truck-loading"></i>
+                                    <p>Aucune livraison en cours</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="tracking-stats">
+                            <h4>Statistiques temps réel</h4>
+                            <div class="stats-mini">
+                                <div class="stat-mini">
+                                    <i class="fas fa-road"></i>
+                                    <span>Distance</span>
+                                    <strong id="rt-distance">-- km</strong>
+                                </div>
+                                <div class="stat-mini">
+                                    <i class="fas fa-clock"></i>
+                                    <span>Temps</span>
+                                    <strong id="rt-time">-- min</strong>
+                                </div>
+                                <div class="stat-mini">
+                                    <i class="fas fa-leaf"></i>
+                                    <span>CO₂</span>
+                                    <strong id="rt-co2">-- kg</strong>
+                                </div>
+                                <div class="stat-mini">
+                                    <i class="fas fa-battery-half"></i>
+                                    <span>Progression</span>
+                                    <strong id="rt-progress">--%</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fleet Management Tab -->
+            <div id="fleet" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-truck"></i> Gestion de la flotte</h2>
+                    <p>Optimisation et surveillance des véhicules</p>
+                </div>
+
+                <div class="fleet-container">
+                    <div class="fleet-overview">
+                        <div class="fleet-stats">
+                            <div class="fleet-stat electric">
+                                <i class="fas fa-bolt"></i>
+                                <span>Électriques</span>
+                                <strong id="electric-vehicles">2</strong>
+                            </div>
+                            <div class="fleet-stat hybrid">
+                                <i class="fas fa-car-battery"></i>
+                                <span>Hybrides</span>
+                                <strong id="hybrid-vehicles">1</strong>
+                            </div>
+                            <div class="fleet-stat diesel">
+                                <i class="fas fa-gas-pump"></i>
+                                <span>Diesel</span>
+                                <strong id="diesel-vehicles">1</strong>
+                            </div>
+                            <div class="fleet-stat air">
+                                <i class="fas fa-plane"></i>
+                                <span>Aériens</span>
+                                <strong id="air-vehicles">1</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="vehicles-grid" id="vehicles-grid">
+                        <!-- Rempli dynamiquement -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Tab -->
+            <div id="history" class="tab-content">
+                <div class="tab-header">
+                    <h2><i class="fas fa-history"></i> Historique des livraisons</h2>
+                    <p>Analyse des performances passées</p>
+                </div>
+
+                <div class="history-container">
+                    <div class="history-filters">
+                        <div class="filter-group">
+                            <label>Période:</label>
+                            <select id="period-filter">
+                                <option value="7">7 derniers jours</option>
+                                <option value="30">30 derniers jours</option>
+                                <option value="90">3 derniers mois</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Type véhicule:</label>
+                            <select id="vehicle-filter">
+                                <option value="all">Tous</option>
+                                <option value="electric">Électrique</option>
+                                <option value="hybrid">Hybride</option>
+                                <option value="diesel">Diesel</option>
+                                <option value="air">Aérien</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="history-stats">
+                        <div class="history-stat">
+                            <span>Livraisons totales</span>
+                            <strong id="total-deliveries">0</strong>
+                        </div>
+                        <div class="history-stat">
+                            <span>CO₂ moyen/semaine</span>
+                            <strong id="avg-co2">0 kg</strong>
+                        </div>
+                        <div class="history-stat">
+                            <span>Économies totales</span>
+                            <strong id="total-savings">€0</strong>
+                        </div>
+                        <div class="history-stat">
+                            <span>Taux de réussite IA</span>
+                            <strong id="success-rate">0%</strong>
+                        </div>
+                    </div>
+
+                    <div class="deliveries-list" id="deliveries-list">
+                        <div class="placeholder">
+                            <i class="fas fa-history"></i>
+                            <p>Aucune livraison dans l'historique</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading" class="loading-overlay">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <h3>Analyse IA en cours</h3>
+            <p id="loading-message">Optimisation de votre itinéraire...</p>
+        </div>
+    </div>
+
+    <!-- Notification System -->
+    <div id="notification" class="notification"></div>
+
+    <script type="module" src="/script.js"></script>
+</body>
+</html>
